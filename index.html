@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Liwa Grocery</title>
+  <meta name="theme-color" content="#147a43">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22><text y=%22.9em%22 font-size=%2280%22>🛒</text></svg>">
+  <style>
+    :root{--green:#147a43;--green-dark:#0d5e32;--lime:#eef7ef;--text:#183026;--muted:#66756d;--card:#fff;--bg:#f5f7f3;--line:#dde6df;--danger:#b42318}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--text);background:var(--bg)}h1,h2,h3{font-family:Georgia,serif}.top{background:linear-gradient(135deg,#edf8ee,#dceedd);border-bottom:1px solid var(--line)}.top-inner{max-width:1180px;margin:auto;padding:24px 18px}.top h1{font-size:clamp(32px,7vw,54px);margin:0 0 8px}.top p{margin:0;color:var(--muted)}.shell{max-width:1180px;margin:auto;padding:18px;display:grid;gap:18px}.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:2px}.tab{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:10px 14px;cursor:pointer;white-space:nowrap}.tab.active{background:var(--green);border-color:var(--green);color:white}.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}.emoji{font-size:42px;height:52px}.card h3{font-size:18px;margin:8px 0 4px}.size{color:var(--muted);font-size:14px}.card-footer{display:flex;align-items:center;justify-content:space-between;margin-top:14px}.price{font-weight:800}.add{border:0;border-radius:10px;background:var(--green);color:white;padding:9px 13px;font-weight:700;cursor:pointer}.basket{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}.basket h2{margin-top:0}.basket-list{display:grid;gap:12px}.basket-row{border-bottom:1px solid var(--line);padding-bottom:12px}.basket-name{font-weight:700}.basket-meta{color:var(--muted);font-size:13px;margin:3px 0 8px}.controls{display:flex;align-items:center;justify-content:space-between}.qty{display:flex;align-items:center;gap:8px}.qty button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer}.total-row{display:flex;justify-content:space-between;font-size:18px;margin:16px 0}.fields{display:grid;gap:10px}.fields input{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--text)}label{font-size:14px;font-weight:700}.wa{width:100%;border:0;border-radius:12px;background:#25d366;color:#062d15;padding:14px;font-size:16px;font-weight:800;cursor:pointer}.empty{text-align:center;color:var(--muted);padding:20px 5px}.error{display:none;color:var(--danger);background:#fff1f0;border:1px solid #ffd2cd;border-radius:10px;padding:10px;margin:12px 0}.error.show{display:block}.manage{display:none}.admin{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;padding:16px}.admin.open{display:block}.admin-box{max-width:720px;margin:auto;background:var(--card);border-radius:18px;padding:18px;max-height:calc(100vh - 32px);overflow:auto}.admin-grid{display:grid;gap:8px}.admin-row{display:grid;grid-template-columns:1.5fr 1fr .7fr 1fr .5fr auto;gap:6px;align-items:center}.admin-row input,.admin-row select{min-width:0;width:100%;padding:8px;border:1px solid var(--line);border-radius:8px}.delete{border:0;background:#fee4e2;color:#b42318;border-radius:8px;padding:8px}.admin-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}.secondary{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:10px;padding:10px 14px}.primary{border:0;background:var(--green);color:white;border-radius:10px;padding:10px 14px}:focus-visible{outline:3px solid #f1b73a;outline-offset:2px}@media(min-width:760px){.shell{grid-template-columns:minmax(0,1fr) 340px}.basket{position:sticky;top:18px;align-self:start}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:759px){.shell{display:grid}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-row{grid-template-columns:1fr 1fr}.basket{order:2}}@media(prefers-color-scheme:dark){:root{--text:#edf7f0;--muted:#b2beb6;--card:#17251e;--bg:#101915;--line:#34483d;--lime:#1d3224}.top{background:linear-gradient(135deg,#193827,#15281e)}.fields input,.qty button,.tab,.admin-row input,.admin-row select{background:var(--card);color:var(--text)}}
+  </style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><h1>Liwa Grocery</h1><p>Pick your groceries and send the order on WhatsApp.</p></div></header>
+<main class="shell">
+  <section>
+    <nav class="tabs" id="tabs" aria-label="Product categories"></nav>
+    <div class="product-grid" id="products"></div>
+  </section>
+  <aside class="basket" aria-label="Shopping basket">
+    <h2>Your basket 🧺</h2><div id="basketList" class="basket-list"></div>
+    <div class="total-row"><strong>Total</strong><strong id="total">£0.00</strong></div>
+    <div class="error" id="error" role="alert"></div>
+    <form id="checkout" novalidate>
+      <div class="fields">
+        <label>Name<input id="name" autocomplete="name" required></label>
+        <label>Phone number<input id="phone" type="tel" autocomplete="tel" required></label>
+        <label>Delivery address<input id="address" autocomplete="street-address" required></label>
+      </div>
+      <button class="wa" type="submit">Send order on WhatsApp</button>
+    </form>
+  </aside>
+</main>
+<script>
+const starterProducts=[
+{name:'Apples',size:'1 kg',price:2.20,category:'Fruit & veg',emoji:'🍎'},
+{name:'Bananas',size:'1 kg',price:1.30,category:'Fruit & veg',emoji:'🍌'},
+{name:'Carrots',size:'1 kg',price:.95,category:'Fruit & veg',emoji:'🥕'},
+{name:'Tomatoes',size:'500 g',price:1.75,category:'Fruit & veg',emoji:'🍅'},
+{name:'Milk',size:'2 L',price:1.60,category:'Dairy & eggs',emoji:'🥛'},
+{name:'Eggs',size:'12 pack',price:2.90,category:'Dairy & eggs',emoji:'🥚'},
+{name:'Cheddar',size:'400 g',price:3.40,category:'Dairy & eggs',emoji:'🧀'},
+{name:'Bread',size:'800 g loaf',price:1.20,category:'Bakery',emoji:'🍞'},
+{name:'Croissants',size:'4 pack',price:1.80,category:'Bakery',emoji:'🥐'},
+{name:'Rice',size:'1 kg',price:2.10,category:'Pantry',emoji:'🍚'},
+{name:'Pasta',size:'500 g',price:1.05,category:'Pantry',emoji:'🍝'},
+{name:'Tea bags',size:'80 pack',price:2.50,category:'Pantry',emoji:'🫖'}];
+const categories=['All','Fruit & veg','Dairy & eggs','Bakery','Pantry'];
+let products=JSON.parse(localStorage.getItem('liwa-products')||'null')||starterProducts;
+let basket={};let active='All';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":"&#039;"}[c]));
+const money=n=>'£'+n.toFixed(2);
+function renderTabs(){document.getElementById('tabs').innerHTML=categories.map(c=>`<button class="tab ${c===active?'active':''}" data-category="${esc(c)}">${esc(c)}</button>`).join('');}
+function renderProducts(){const visible=products.map((p,i)=>({...p,index:i})).filter(p=>active==='All'||p.category===active);document.getElementById('products').innerHTML=visible.map(p=>`<article class="card"><div class="emoji" aria-hidden="true">${esc(p.emoji)}</div><h3>${esc(p.name)}</h3><div class="size">${esc(p.size)}</div><div class="card-footer"><span class="price">${money(Number(p.price))}</span><button class="add" data-index="${p.index}" aria-label="Add ${esc(p.name)} to basket">Add</button></div></article>`).join('')||'<p>No products in this category.</p>';}
+function basketTotal(){return Object.entries(basket).reduce((sum,[i,q])=>sum+Number(products[Number(i)]?.price||0)*q,0)}
+function renderBasket(){const entries=Object.entries(basket).filter(([i,q])=>q>0&&products[Number(i)]);document.getElementById('basketList').innerHTML=entries.length?entries.map(([i,q])=>{const p=products[Number(i)];return `<div class="basket-row"><div class="basket-name">${esc(p.name)}</div><div class="basket-meta">${esc(p.size)} · ${money(Number(p.price)*q)}</div><div class="controls"><div class="qty"><button data-minus="${i}" aria-label="Remove one ${esc(p.name)}">−</button><span>${q}</span><button data-plus="${i}" aria-label="Add one ${esc(p.name)}">+</button></div><strong>${money(Number(p.price)*q)}</strong></div></div>`}).join(''):'<div class="empty">Your basket is empty</div>';document.getElementById('total').textContent=money(basketTotal());}
+function showError(text){const e=document.getElementById('error');e.textContent=text;e.classList.add('show')}
+document.getElementById('tabs').addEventListener('click',e=>{if(e.target.matches('.tab')){active=e.target.dataset.category;renderTabs();renderProducts()}});
+document.getElementById('products').addEventListener('click',e=>{if(e.target.matches('.add')){const i=e.target.dataset.index;basket[i]=(basket[i]||0)+1;renderBasket()}});
+document.getElementById('basketList').addEventListener('click',e=>{const p=e.target.dataset.plus;const m=e.target.dataset.minus;if(p!==undefined){basket[p]=(basket[p]||0)+1;renderBasket()}if(m!==undefined){basket[m]--;if(basket[m]<=0)delete basket[m];renderBasket()}});
+document.getElementById('checkout').addEventListener('submit',e=>{e.preventScroll=true;e.preventDefault();const name=document.getElementById('name').value.trim(),phone=document.getElementById('phone').value.trim(),address=document.getElementById('address').value.trim();const items=Object.entries(basket).filter(([i,q])=>q>0&&products[Number(i)]);if(!items.length)return showError('Your basket is empty. Please add at least one item.');if(!name||!phone||!address)return showError('Please enter your name, phone number and delivery address.');const e2=document.getElementById('error');e2.classList.remove('show');let message='🛒 *Liwa Grocery Order*\n\n';items.forEach(([i,q])=>{const p=products[Number(i)];message+=`${q} x ${p.name}, ${p.size} — ${money(Number(p.price)*q)}\n`});message+=`\n*Total: ${money(basketTotal())}*\n\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\n\nPay on delivery`;window.open('https://wa.me/447944449128?text='+encodeURIComponent(message),'_blank','noopener');});
+renderTabs();renderProducts();renderBasket();
+</script>
+</body>
+</html>
